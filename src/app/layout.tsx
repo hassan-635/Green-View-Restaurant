@@ -3,7 +3,6 @@ import { Playfair_Display, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CustomCursor from "@/components/ui/CustomCursor";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -28,9 +27,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${playfair.variable} ${outfit.variable} antialiased bg-background text-foreground font-outfit flex flex-col min-h-screen cursor-none`}
+        className={`${playfair.variable} ${outfit.variable} antialiased bg-background text-foreground font-outfit flex flex-col min-h-screen`}
       >
-        <CustomCursor />
         <Navbar />
         <main className="flex-grow">
           {children}

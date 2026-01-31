@@ -1,83 +1,19 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
-import { Environment, Float, MeshTransmissionMaterial, ContactShadows } from "@react-three/drei";
-import { Suspense, Component, ReactNode, useState, useEffect } from "react";
-import { Color } from "three";
-
-class ErrorBoundary extends Component<{ children: ReactNode, fallback: ReactNode }, { hasError: boolean }> {
-    constructor(props: any) {
-        super(props);
-        this.state = { hasError: false };
-    }
-
-    static getDerivedStateFromError(error: any) {
-        return { hasError: true };
-    }
-
-    componentDidCatch(error: any, errorInfo: any) {
-        console.error("WebGL Error:", error, errorInfo);
-    }
-
-    render() {
-        if (this.state.hasError) {
-            return this.props.fallback;
-        }
-
-        return this.props.children;
-    }
-}
-
-function FloatingElement() {
-    return (
-        <Float floatIntensity={2} rotationIntensity={1.5} speed={1.5}>
-            <mesh rotation={[0, 0, 0]} scale={2.5}>
-                <torusKnotGeometry args={[1, 0.3, 128, 32]} />
-                <MeshTransmissionMaterial
-                    backside
-                    backsideThickness={1}
-                    thickness={0.5}
-                    roughness={0.1}
-                    transmission={1}
-                    ior={1.5}
-                    chromaticAberration={0.1}
-                    anisotropy={0.3}
-                    distortion={0.2}
-                    distortionScale={0.3}
-                    temporalDistortion={0.5}
-                    color="#1a3c34"
-                    background={new Color("#fefae0")}
-                />
-            </mesh>
-        </Float>
-    );
-}
-
 export default function LeafScene() {
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
-
-    if (!mounted) return <div className="w-full h-full min-h-[500px]" />;
-
+    // Replaced 3D WebGL scene with lightweight 2D CSS animations
+    // This resolves WebGL context errors and improves performance on all devices
     return (
-        <div className="w-full h-full min-h-[500px] relative">
-            <ErrorBoundary fallback={
-                <div className="w-full h-full flex items-center justify-center bg-primary/5 rounded-3xl">
-                    <p className="text-primary/50 font-playfair italic">3D Scene Unavailable</p>
-                </div>
-            }>
-                <Canvas camera={{ position: [0, 0, 8], fov: 45 }} gl={{ alpha: true, antialias: true }}>
-                    <ambientLight intensity={0.5} />
-                    <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} castShadow />
-                    <pointLight position={[-10, -10, -10]} intensity={0.5} color="#d4a373" />
+        <div className="w-full h-full min-h-[500px] relative flex items-center justify-center overflow-hidden pointer-events-none">
+            {/* Abstract Natural Gradient 1 */}
+            <div className="absolute w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-primary/10 rounded-full blur-[80px] animate-pulse"
+                style={{ animationDuration: '4s' }} />
 
-                    <Suspense fallback={null}>
-                        <Environment preset="city" />
-                        <FloatingElement />
-                        <ContactShadows position={[0, -3.5, 0]} opacity={0.4} scale={20} blur={2.5} far={4.5} />
-                    </Suspense>
-                </Canvas>
-            </ErrorBoundary>
+            {/* Abstract Natural Gradient 2 */}
+            <div className="absolute w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] bg-secondary/10 rounded-full blur-[60px] translate-x-12 translate-y-12" />
+
+            {/* Subtle rotating element suggestion without 3D */}
+            <div className="absolute w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] border border-primary/5 rounded-full animate-[spin_60s_linear_infinite]" />
         </div>
     );
 }
