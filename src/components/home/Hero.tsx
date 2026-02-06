@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 
 // Dynamically import 3D scene to avoid SSR issues
 const Scene3D = dynamic(() => import("@/components/3d/LeafScene"), { ssr: false });
+const FloatingDish = dynamic(() => import("@/components/3d/FloatingDish"), { ssr: false });
 
 export default function Hero() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -83,11 +84,7 @@ export default function Hero() {
                     </p>
 
                     <div className="hero-btn pt-4 flex flex-col md:flex-row gap-4 justify-center md:justify-start">
-                        <Link href="/contact#reservation">
-                            <button className="px-8 py-4 bg-primary text-secondary rounded-full font-bold text-lg hover:bg-secondary hover:text-primary transition-all duration-300 shadow-xl">
-                                Book a Table
-                            </button>
-                        </Link>
+
                         <Link href="/menu">
                             <button className="px-8 py-4 border border-secondary text-secondary rounded-full font-bold text-lg hover:bg-secondary/10 transition-all duration-300">
                                 View Menu
@@ -103,13 +100,13 @@ export default function Hero() {
                         <div className="absolute inset-0 bg-secondary/20 rounded-full blur-[80px] animate-pulse" />
 
                         {/* Circle Frame */}
-                        <div className="absolute inset-4 border border-primary/20 rounded-full animate-[spin_60s_linear_infinite]" />
-                        <div className="absolute inset-0 border border-secondary/10 rounded-full scale-90" />
+                        <div className="absolute inset-4 border border-primary/20 rounded-full animate-[spin_60s_linear_infinite] z-0" />
+                        <div className="absolute inset-0 border border-secondary/10 rounded-full scale-90 z-0" />
 
                         {/* Actual Image Container */}
-                        <div className="absolute inset-8 rounded-full overflow-hidden shadow-2xl border-4 border-white/5 bg-black/50">
-                            {/* Using standard img for now, replace with Next/Image in production */}
-                            <img src="/hero_food_plate.png" alt="Signature Dish" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700 ease-out" />
+                        {/* Actual Image Container - Replaced with 3D Dish */}
+                        <div className="absolute inset-0 z-20">
+                            <FloatingDish />
                         </div>
 
                         {/* Floating Cards */}

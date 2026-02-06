@@ -6,6 +6,7 @@ import { Menu, X, UtensilsCrossed } from "lucide-react";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import gsap from "gsap";
+import { motion } from "framer-motion";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -61,7 +62,10 @@ export default function Navbar() {
     }, [isOpen]);
 
     return (
-        <nav
+        <motion.nav
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className={clsx(
                 "fixed top-0 left-0 w-full z-50 transition-all duration-300 px-6 py-4",
                 scrolled
@@ -82,31 +86,29 @@ export default function Navbar() {
 
                 {/* Desktop Links */}
                 <div className="hidden md:flex gap-8 items-center">
-                    {navLinks.map((link) => (
-                        <Link
+                    {navLinks.map((link, i) => (
+                        <motion.div
                             key={link.name}
-                            href={link.href}
-                            className={clsx(
-                                "relative text-lg font-medium transition-colors hover:text-secondary",
-                                pathname === link.href ? "text-secondary" : "text-foreground"
-                            )}
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.5 + i * 0.1, duration: 0.5 }}
                         >
-                            {link.name}
-                            {pathname === link.href && (
-                                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-secondary rounded-full" />
-                            )}
-                        </Link>
+                            <Link
+                                href={link.href}
+                                className={clsx(
+                                    "relative text-lg font-medium transition-colors hover:text-secondary",
+                                    pathname === link.href ? "text-secondary" : "text-foreground"
+                                )}
+                            >
+                                {link.name}
+                                {pathname === link.href && (
+                                    <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-secondary rounded-full" />
+                                )}
+                            </Link>
+                        </motion.div>
                     ))}
                 </div>
 
-                {/* CTA Button */}
-                <div className="hidden md:block">
-                    <Link href="/contact#reservation">
-                        <button className="bg-primary text-secondary px-6 py-2 rounded-full border border-secondary hover:bg-secondary hover:text-primary transition-all duration-300 font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                            Reserve Table
-                        </button>
-                    </Link>
-                </div>
 
                 {/* Mobile Toggle */}
                 <button
@@ -134,12 +136,8 @@ export default function Navbar() {
                         {link.name}
                     </Link>
                 ))}
-                <Link href="/contact#reservation" className="mobile-link mt-4">
-                    <button className="bg-primary text-secondary px-8 py-3 rounded-full border border-secondary text-xl font-bold">
-                        Reserve Table
-                    </button>
-                </Link>
+
             </div>
-        </nav>
+        </motion.nav>
     );
 }

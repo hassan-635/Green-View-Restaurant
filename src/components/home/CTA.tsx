@@ -14,13 +14,13 @@ export default function CTABanner() {
                 </ScrollReveal>
                 <ScrollReveal width="100%" delay={0.1} direction="up">
                     <p className="text-xl md:text-2xl font-outfit text-accent/80 mb-12 max-w-2xl mx-auto">
-                        Book your table today and immerse yourself in an unforgettable dining journey.
+                        Join us today and immerse yourself in an unforgettable dining journey.
                     </p>
                 </ScrollReveal>
                 <ScrollReveal width="100%" delay={0.2} direction="up">
-                    <Link href="/contact#reservation">
+                    <Link href="/contact">
                         <button className="px-12 py-5 bg-secondary text-primary rounded-full font-bold text-xl hover:bg-primary hover:text-secondary transition-all duration-300 shadow-2xl transform hover:scale-105">
-                            Reserve Your Table
+                            Visit Us
                         </button>
                     </Link>
                 </ScrollReveal>
