@@ -9,6 +9,7 @@ interface ScrollRevealProps {
     delay?: number;
     direction?: "up" | "down" | "left" | "right" | "none";
     className?: string;
+    enableOverflow?: boolean;
 }
 
 export default function ScrollReveal({
@@ -16,7 +17,8 @@ export default function ScrollReveal({
     width = "fit-content",
     delay = 0,
     direction = "up",
-    className = ""
+    className = "",
+    enableOverflow = false
 }: ScrollRevealProps) {
 
     const getDirectionOffset = () => {
@@ -31,7 +33,7 @@ export default function ScrollReveal({
     };
 
     return (
-        <div style={{ width, overflow: "hidden" }} className={className}>
+        <div style={{ width, overflow: enableOverflow ? "visible" : "hidden" }} className={className}>
             <motion.div
                 variants={{
                     hidden: { opacity: 0, ...getDirectionOffset() },

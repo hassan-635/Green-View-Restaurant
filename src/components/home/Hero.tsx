@@ -96,16 +96,19 @@ export default function Hero() {
                 {/* Right Side Visuals */}
                 <div className="relative h-full min-h-[400px] flex items-center justify-center hidden md:flex">
                     <div className="relative w-[400px] h-[400px] lg:w-[500px] lg:h-[500px]">
-                        {/* Main Image Glow */}
-                        <div className="absolute inset-0 bg-secondary/20 rounded-full blur-[80px] animate-pulse" />
+
 
                         {/* Circle Frame */}
                         <div className="absolute inset-4 border border-primary/20 rounded-full animate-[spin_60s_linear_infinite] z-0" />
                         <div className="absolute inset-0 border border-secondary/10 rounded-full scale-90 z-0" />
 
+                        {/* Additional Animated Borders for requests */}
+                        <div className="absolute -inset-4 border border-secondary/30 rounded-full animate-[spin_25s_linear_infinite]" />
+                        <div className="absolute -inset-8 border border-dashed border-secondary/20 rounded-full animate-[spin_35s_linear_infinite_reverse]" />
+
                         {/* Actual Image Container */}
                         {/* Actual Image Container - Replaced with 3D Dish */}
-                        <div className="absolute inset-0 z-20">
+                        <div className="absolute inset-0 z-20 flex items-center justify-center">
                             <FloatingDish />
                         </div>
 

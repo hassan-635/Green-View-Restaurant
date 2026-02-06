@@ -14,7 +14,7 @@ function RealisticPlate() {
             {/* Main Plate Mesh with Texture */}
             <mesh position={[0, 0, 0]} rotation={[0, 0, 0]} receiveShadow castShadow>
                 {/* Circle geometry for the plate */}
-                <circleGeometry args={[2.8, 64]} />
+                <circleGeometry args={[2.28, 64]} />
                 <meshStandardMaterial
                     map={texture}
                     transparent
@@ -25,11 +25,7 @@ function RealisticPlate() {
                 />
             </mesh>
 
-            {/* Fake ambient occlusion / shadow plane right below for depth perception if the texture works well */}
-            <mesh position={[0, 0, -0.05]} receiveShadow>
-                <circleGeometry args={[2.7, 64]} />
-                <meshStandardMaterial color="#000000" transparent opacity={0.2} roughness={1} />
-            </mesh>
+
 
             {/* Sparkles/Steam Effect for hot food vibe */}
             <SparklesDrei
