@@ -1,66 +1,119 @@
 "use client";
 
-import { Float, PresentationControls, ContactShadows, Environment, Sparkles } from "@react-three/drei";
+import {
+    Float,
+    PresentationControls,
+    ContactShadows,
+    Environment,
+    Sparkles,
+} from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 
-function Envelope() {
+function ContactNatureIcon() {
     return (
-        <group>
-            {/* Envelope Body */}
-            <mesh position={[0, 0, 0]} castShadow receiveShadow>
-                <boxGeometry args={[3.2, 2.2, 0.2]} />
-                <meshStandardMaterial color="#fefae0" roughness={0.4} metalness={0.1} />
+        <group frustumCulled={false}>
+            {/* Ceramic Base */}
+            <mesh castShadow receiveShadow>
+                <cylinderGeometry args={[1.6, 1.6, 0.25, 64]} />
+                <meshStandardMaterial
+                    color="#dde6da"
+                    roughness={0.8}
+                    metalness={0.05}
+                />
             </mesh>
 
-            {/* Envelope Flap (Triangle approximation using a cylinder/cone or rotated box) */}
-            {/* Using a flattened cone for the triangular flap */}
-            <mesh position={[0, 0.4, 0.11]} rotation={[0, 0, 0]} castShadow receiveShadow>
-                <coneGeometry args={[1.6, 1.4, 4, 1, false, Math.PI / 4]} />
-                {/* Math.PI/4 rotation on Y axis for logic, but easiest is just 4 segments rotated */}
-                <meshStandardMaterial color="#faedcd" roughness={0.4} metalness={0.1} />
+            {/* Brass Ring */}
+            <mesh position={[0, 0.13, 0]}>
+                <torusGeometry args={[1.35, 0.04, 16, 64]} />
+                <meshStandardMaterial
+                    color="#c2a14d"
+                    roughness={0.3}
+                    metalness={0.9}
+                />
             </mesh>
 
-            {/* Decorative Seal */}
-            <mesh position={[0, -0.2, 0.15]} castShadow>
-                <circleGeometry args={[0.3, 32]} />
-                <meshStandardMaterial color="#e63946" roughness={0.3} metalness={0.2} />
+            {/* Leaf Mark (Abstract Contact Symbol) */}
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.14, 0]}>
+                <coneGeometry args={[0.45, 0.9, 32]} />
+                <meshStandardMaterial
+                    color="#2f5d50"
+                    roughness={0.6}
+                    metalness={0.15}
+                />
             </mesh>
 
-            {/* Particles */}
-            <Sparkles count={30} scale={4} size={4} speed={0.4} opacity={0.5} color="#d4a373" />
+            {/* Soft Organic Particles */}
+            <Sparkles
+                count={12}
+                scale={3}
+                size={1.2}
+                speed={0.1}
+                opacity={0.3}
+                color="#a7c4a0"
+            />
         </group>
     );
 }
 
 export default function ContactFloatingIcon() {
     return (
-        <div className="w-full h-full min-h-[400px] relative" style={{ touchAction: 'none' }}>
-            <Canvas shadows camera={{ position: [0, 0, 6], fov: 45 }} style={{ width: '100%', height: '100%' }}>
-                <ambientLight intensity={0.7} />
-                <spotLight position={[10, 10, 10]} angle={0.3} penumbra={1} intensity={1.5} castShadow />
+        <div
+            className="w-full h-full min-h-[360px] relative"
+            style={{ touchAction: "none" }}
+        >
+            <Canvas
+                shadows
+                camera={{ position: [0, 3, 5], fov: 40 }}
+                style={{ width: "100%", height: "100%" }}
+            >
+                {/* Natural Light */}
+                <ambientLight intensity={0.85} />
+
+                <spotLight
+                    position={[5, 6, 5]}
+                    angle={0.4}
+                    penumbra={1}
+                    intensity={1.4}
+                    castShadow
+                />
+
+                {/* Gentle rim light */}
+                <directionalLight
+                    position={[-4, 3, -4]}
+                    intensity={0.5}
+                />
 
                 <Suspense fallback={null}>
                     <PresentationControls
                         global
-                        snap={false}
-                        speed={1.5}
+                        snap
+                        speed={0.6}
                         zoom={1}
                         rotation={[0, 0, 0]}
-                        polar={[-Math.PI / 4, Math.PI / 4]}
-                        azimuth={[-Math.PI / 4, Math.PI / 4]}
+                        polar={[-Math.PI / 10, Math.PI / 10]}
+                        azimuth={[-Math.PI / 8, Math.PI / 8]}
                     >
-                        <Float rotationIntensity={0.8} floatIntensity={2} floatingRange={[-0.2, 0.2]} speed={2}>
-                            {/* Slight tilt to look better */}
-                            <group rotation={[0.2, 0.2, 0]}>
-                                <Envelope />
-                            </group>
+                        <Float
+                            rotationIntensity={0.1}
+                            floatIntensity={0.4}
+                            floatingRange={[-0.05, 0.05]}
+                            speed={0.6}
+                        >
+                            <ContactNatureIcon />
                         </Float>
                     </PresentationControls>
                 </Suspense>
 
-                <ContactShadows position={[0, -2, 0]} opacity={0.4} scale={10} blur={2.5} far={4} />
-                <Environment preset="city" />
+                <ContactShadows
+                    position={[0, -1.8, 0]}
+                    opacity={0.45}
+                    scale={6}
+                    blur={3}
+                    far={3}
+                />
+
+                <Environment preset="forest" />
             </Canvas>
         </div>
     );

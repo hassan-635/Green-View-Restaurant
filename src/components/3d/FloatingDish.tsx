@@ -41,7 +41,7 @@ function RealisticPlate() {
     );
 }
 
-export default function FloatingDish() {
+export default function FloatingDish({ scale = 1 }: { scale?: number }) {
     return (
         <div className="w-full h-full min-h-[400px] relative" style={{ touchAction: 'none' }}>
             <Canvas shadows camera={{ position: [0, 3, 5], fov: 45, near: 0.1, far: 100 }} style={{ width: '100%', height: '100%' }}>
@@ -59,7 +59,7 @@ export default function FloatingDish() {
                 >
                     <Float rotationIntensity={0.5} floatIntensity={2} floatingRange={[-0.1, 0.1]} speed={2}>
                         {/* Initial rotation to face the camera nicely */}
-                        <group rotation={[-Math.PI / 5, 0, 0]}>
+                        <group rotation={[-Math.PI / 5, 0, 0]} scale={scale}>
                             <RealisticPlate />
                         </group>
                     </Float>

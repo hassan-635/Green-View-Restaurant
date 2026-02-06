@@ -2,6 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import ContactFloatingIconNoSSR from "@/components/3d/ContactFloatingIconNoSSR";
+import FloatingDish from '@/components/3d/FloatingDish';
+import FloatingDishNoSSR from '@/components/3d/FloatingDishNoSSR';
+
 
 export const metadata: Metadata = {
     title: 'Contact Us | Green View Restaurant',
@@ -59,17 +62,15 @@ export default function ContactPage() {
                 </div>
 
                 {/* 3D Dish Container */}
-                <ScrollReveal delay={0.2} width="100%" className="h-[500px] relative flex items-center justify-center" enableOverflow>
+                <div className="h-[600px] relative flex items-center justify-center">
                     <div className="relative w-full h-full flex items-center justify-center">
-
-
                         {/* Circular Border */}
-                        <div className="absolute w-[350px] h-[350px] md:w-[450px] md:h-[450px] border border-secondary/30 rounded-full animate-[spin_20s_linear_infinite]" />
-                        <div className="absolute w-[370px] h-[370px] md:w-[470px] md:h-[470px] border border-dashed border-secondary/20 rounded-full animate-[spin_30s_linear_infinite_reverse]" />
+                        <div className="absolute w-[400px] h-[400px] md:w-[500px] md:h-[500px] border border-secondary/30 rounded-full animate-[spin_20s_linear_infinite]" />
+                        <div className="absolute w-[420px] h-[420px] md:w-[520px] md:h-[520px] border border-dashed border-secondary/20 rounded-full animate-[spin_30s_linear_infinite_reverse]" />
 
-                        <ContactFloatingIconNoSSR />
+                        <FloatingDishNoSSR scale={0.8} />
                     </div>
-                </ScrollReveal>
+                </div>
 
             </div>
         </div>
