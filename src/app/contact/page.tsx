@@ -62,11 +62,11 @@ export default function ContactPage() {
                 </div>
 
                 {/* 3D Dish Container */}
-                <div className="h-[600px] relative flex items-center justify-center">
+                <div className="h-[350px] md:h-[600px] relative flex items-center justify-center mt-8 md:mt-0">
                     <div className="relative w-full h-full flex items-center justify-center">
                         {/* Circular Border */}
-                        <div className="absolute w-[400px] h-[400px] md:w-[500px] md:h-[500px] border border-secondary/30 rounded-full animate-[spin_20s_linear_infinite]" />
-                        <div className="absolute w-[420px] h-[420px] md:w-[520px] md:h-[520px] border border-dashed border-secondary/20 rounded-full animate-[spin_30s_linear_infinite_reverse]" />
+                        <div className="absolute w-[280px] h-[280px] md:w-[500px] md:h-[500px] border border-secondary/30 rounded-full animate-[spin_20s_linear_infinite]" />
+                        <div className="absolute w-[300px] h-[300px] md:w-[520px] md:h-[520px] border border-dashed border-secondary/20 rounded-full animate-[spin_30s_linear_infinite_reverse]" />
 
                         <FloatingDishNoSSR scale={0.8} />
                     </div>
