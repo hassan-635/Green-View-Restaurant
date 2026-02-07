@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import FloatingDishNoSSR from "../3d/FloatingDishNoSSR";
 
 // Dynamically import 3D scene to avoid SSR issues
 const Scene3D = dynamic(() => import("@/components/3d/LeafScene"), { ssr: false });
@@ -99,17 +100,17 @@ export default function Hero() {
 
 
                         {/* Circle Frame */}
-                        <div className="absolute inset-4 border border-primary/20 rounded-full animate-[spin_60s_linear_infinite] z-0" />
+                        <div className="absolute inset-4 border border-primary/20 rounded-full scale-80 animate-[spin_60s_linear_infinite] z-0" />
                         <div className="absolute inset-0 border border-secondary/10 rounded-full scale-90 z-0" />
 
                         {/* Additional Animated Borders for requests */}
-                        <div className="absolute -inset-4 border border-secondary/30 rounded-full animate-[spin_25s_linear_infinite]" />
-                        <div className="absolute -inset-8 border border-dashed border-secondary/20 rounded-full animate-[spin_35s_linear_infinite_reverse]" />
+                        <div className="absolute -inset-4 border border-secondary/30 rounded-full scale-90 animate-[spin_25s_linear_infinite]" />
+                        <div className="absolute -inset-8 border border-dashed border-secondary/20 scale-95 rounded-full animate-[spin_35s_linear_infinite_reverse]" />
 
                         {/* Actual Image Container */}
                         {/* Actual Image Container - Replaced with 3D Dish */}
                         <div className="absolute inset-0 z-20 flex items-center justify-center">
-                            <FloatingDish />
+                            <FloatingDishNoSSR scale={0.9} />
                         </div>
 
                         {/* Floating Cards */}
